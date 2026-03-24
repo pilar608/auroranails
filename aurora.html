@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora - Calculadora de Nails</title>
+<style>
+:root {
+--turquesa: #20bfb6;
+--hueso: #f9f5eb;
+--texto: #1a4543;
+--blanco: #ffffff;
+}
+
+body {
+font-family: 'Optima', 'Segoe UI', Tahoma, sans-serif;
+background-color: var(--hueso);
+color: var(--texto);
+margin: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 40px 20px;
+}
+
+header {
+text-align: center;
+margin-bottom: 30px;
+}
+
+h1 {
+color: var(--turquesa);
+font-size: 3rem;
+margin: 0;
+letter-spacing: 8px;
+text-transform: uppercase;
+font-weight: 300;
+}
+
+.subtitle {
+font-size: 0.9rem;
+letter-spacing: 3px;
+opacity: 0.8;
+margin-top: 5px;
+}
+
+.container {
+background: var(--blanco);
+padding: 30px;
+border-radius: 25px;
+box-shadow: 0 10px 30px rgba(32, 191, 182, 0.08);
+max-width: 400px;
+width: 100%;
+}
+
+.base-price {
+text-align: center;
+background: var(--turquesa);
+color: var(--hueso);
+padding: 18px;
+border-radius: 15px;
+font-weight: bold;
+font-size: 1.3rem;
+margin-bottom: 25px;
+}
+
+.decoracion-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 0;
+border-bottom: 1px solid #f0eee8;
+}
+
+.info-deco strong {
+color: var(--turquesa);
+font-size: 1.05rem;
+display: block;
+}
+
+.info-deco span {
+font-size: 0.85rem;
+color: #888;
+}
+
+input[type="number"] {
+width: 55px;
+padding: 8px;
+border: 2px solid var(--hueso);
+border-radius: 10px;
+text-align: center;
+font-size: 1rem;
+font-weight: bold;
+color: var(--texto);
+outline: none;
+transition: 0.3s;
+}
+
+input[type="number"]:focus {
+border-color: var(--turquesa);
+}
+
+.total-box {
+margin-top: 30px;
+text-align: center;
+padding: 25px;
+background: var(--hueso);
+border-radius: 20px;
+border: 2px solid var(--turquesa);
+}
+
+.total-label {
+font-size: 0.8rem;
+letter-spacing: 2px;
+color: var(--turquesa);
+font-weight: 800;
+margin-bottom: 5px;
+}
+
+#total-precio {
+font-size: 2.8rem;
+font-weight: 900;
+color: var(--texto);
+}
+
+footer {
+margin-top: 40px;
+font-size: 0.7rem;
+letter-spacing: 4px;
+color: var(--turquesa);
+text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AURORA</h1>
+<div class="subtitle">Nail Art Studio</div>
+</header>
+
+<div class="container">
+<div class="base-price">
+Set Press On: $7000
+</div>
+
+<div id="calculadora">
+</div>
+
+<div class="total-box">
+<div class="total-label">PRECIO ESTIMADO</div>
+<div id="total-precio">$7000</div>
+</div>
+</div>
+
+<footer>Soft Gel & Design</footer>
+
+<script>
+const extras = [
+{ nombre: "Polvo", precio: 500 },
+{ nombre: "Aura", precio: 350 },
+{ nombre: "Strass", precio: 250 },
+{ nombre: "Cat Eye", precio: 250 },
+{ nombre: "Relieve", precio: 300 },
+{ nombre: "Blooming", precio: 250 }
+];
+
+const base = 7000;
+const container = document.getElementById('calculadora');
+const displayTotal = document.getElementById('total-precio');
+
+extras.forEach((item) => {
+const div = document.createElement('div');
+div.className = 'decoracion-item';
+div.innerHTML = `
+<div class="info-deco">
+<strong>${item.nombre}</strong>
+<span>+$${item.precio} c/u</span>
+</div>
+<input type="number" min="0" max="10" value="0" data-precio="${item.precio}" oninput="calcular()">
+`;
+container.appendChild(div);
+});
+
+function calcular() {
+let extraTotal = 0;
+const inputs = document.querySelectorAll('input[type="number"]');
+
+inputs.forEach(input => {
+const cantidad = parseInt(input.value) || 0;
+const precio = parseInt(input.getAttribute('data-precio'));
+extraTotal += cantidad * precio;
+});
+
+const totalFinal = base + extraTotal;
+displayTotal.innerText = `$${totalFinal}`;
+}
+</script>
+</body>
+</html>
+
